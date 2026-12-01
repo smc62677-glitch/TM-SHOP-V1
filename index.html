@@ -1,317 +1,191 @@
+
 <!DOCTYPE html>
-
 <html lang="th">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>TM SHOP</title>
+<title>Neon Ring Login</title>
 
 <style>
-
-*{box-sizing:border-box}
-
-body{
-
- margin:0;
-
- background:#090909;
-
- color:white;
-
- font-family:Arial,sans-serif;
-
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-header{
-
- background:#160707;
-
- padding:25px 15px;
-
- text-align:center;
-
- border-bottom:2px solid #ff2020;
-
+body {
+  background: #020b13;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
-header h1{
-
- color:#ff2525;
-
- font-size:35px;
-
- margin:5px;
-
+.card {
+  position: relative;
+  width: 330px;
+  padding: 38px 28px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background: #06131d;
+  box-shadow: 0 0 20px #00eaff,
+              0 0 50px #00eaff55,
+              inset 0 0 20px #00eaff22;
+  animation: glow 4s linear infinite;
 }
 
-header p{color:#aaa}
-
-.hero{
-
- text-align:center;
-
- padding:55px 15px;
-
- background:linear-gradient(145deg,#300707,#090909);
-
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 15px #00eaff,
+                0 0 35px #00eaff55;
+  }
+  50% {
+    box-shadow: 0 0 25px #a000ff,
+                0 0 60px #a000ff88;
+  }
+  100% {
+    box-shadow: 0 0 15px #00eaff,
+                0 0 35px #00eaff55;
+  }
 }
 
-.hero h2{font-size:30px}
-
-.red{color:#ff2929}
-
-.container{
-
- padding:20px;
-
- max-width:650px;
-
- margin:auto;
-
+h2 {
+  color: #00f0ff;
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px #00eaff;
 }
 
-.card{
-
- background:#171717;
-
- border:1px solid #4b1717;
-
- border-radius:14px;
-
- padding:20px;
-
- margin:18px 0;
-
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: 1px solid #00eaff;
+  background: #07121c;
+  color: white;
+  outline: none;
+  box-shadow: 0 0 8px #00eaff55;
 }
 
-.price{
-
- color:#ff3030;
-
- font-size:25px;
-
- font-weight:bold;
-
+input:focus {
+  box-shadow: 0 0 15px #00eaff;
 }
 
-.btn{
-
- display:block;
-
- background:#e71919;
-
- color:white;
-
- padding:13px;
-
- border-radius:9px;
-
- text-decoration:none;
-
- text-align:center;
-
- margin-top:15px;
-
- font-weight:bold;
-
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: 1px solid #00eaff;
+  background: transparent;
+  color: #00eaff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .3s;
 }
 
-h2{text-align:center}
-
-footer{
-
- text-align:center;
-
- padding:25px;
-
- color:#888;
-
- border-top:1px solid #333;
-
+button:hover {
+  background: #00eaff;
+  color: #001018;
+  box-shadow: 0 0 20px #00eaff;
 }
 
+.small {
+  font-size: 12px;
+  color: #aaa;
+}
+
+a {
+  color: #00eaff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+#signup {
+  display: none;
+}
+
+@media(max-width:380px) {
+  .card {
+    width: 290px;
+    padding: 35px 25px;
+  }
+}
 </style>
-
 </head>
 
 <body>
 
-<header>
-
-<h1>TM SHOP</h1>
-
-<p>ร้านจำหน่ายโปร</p>
-
-</header>
-
-<section class="hero">
-
-<h2>WELCOME TO <span class="red">TM SHOP</span></h2>
-
-<p>ยินดีต้อนรับสู่ร้านค้าTM SHOP</p>
-
-</section>
-
-<div class="container">
-
-<h2>เรทราคาโปร⚡️ <span class="red">ของเรา</span></h2>
-
 <div class="card">
 
-<h3>PHANTOM</h3>
+  <div class="form" id="login">
+    <h2>TM SHOP</h2>
 
-<p>ราคา</p>
+    <input type="email" placeholder="Email Address">
+    <input type="password" placeholder="Password">
 
-<div class="price">1HR 5฿</div>
+    <div class="small">
+      Remember me &nbsp; | &nbsp; <a>Forgot?</a>
+    </div>
 
-<a class="btn" href="#contact">ซื้อ</a>
+    <button onclick="loginUser()">LOGIN</button>
 
-<div class="price">3HR 8฿</div>
+    <p class="small">
+      Don't have an account?
+      <a onclick="showSignup()">Sign up</a>
+    </p>
+  </div>
 
-<a class="btn" href="#contact">ซื้อ</a>
+  <div class="form" id="signup">
+    <h2>SIGN UP</h2>
 
-<div class="price">6HR 10฿</div>
+    <input type="text" placeholder="Username">
+    <input type="email" placeholder="Email Address">
+    <input type="password" placeholder="Password">
+    <input type="password" placeholder="Confirm Password">
 
-<a class="btn" href="#contact">ซื้อ</a>
+    <button onclick="registerUser()">CREATE ACCOUNT</button>
 
-<div class="price">12HR 20฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">1DAY 30฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">3DAY 60฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">7DAY 110฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">30DAY 230฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
+    <p class="small">
+      Already have an account?
+      <a onclick="showLogin()">Login</a>
+    </p>
+  </div>
 
 </div>
 
-<div class="card">
+<script>
+function showSignup() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("signup").style.display = "flex";
+}
 
-<h3>REZZX MODS</h3>
+function showLogin() {
+  document.getElementById("signup").style.display = "none";
+  document.getElementById("login").style.display = "flex";
+}
 
-<p>ราคา</p>
+function loginUser() {
+  alert("กรุณาเชื่อมต่อระบบเข้าสู่ระบบก่อนใช้งาน");
+}
 
-<div class="price">1HR 5฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">2HR 8฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">6HR 15฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">12HR 20฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">1DAY 25฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">3DAY 55฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">7DAY 110฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">10DAY 135฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-</div>
-
-<div class="card">
-
-<h3>AIM HACK</h3>
-
-<p>ราคา</p>
-
-<div class="price">1HR 8฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">6HR 15฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">12HR 20฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">1DAY 30฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">3DAY 65฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">7DAY 130฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">15DAY 250฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-<div class="price">30DAY 350฿</div>
-
-<a class="btn" href="#contact">ซื้อ</a>
-
-</div>
-
-<h2>วิธีการสั่งซื้อ</h2>
-
-<div class="card">
-
-<p>1. เลือกสินค้าที่ต้องการ</p>
-
-<p>2. ติดต่อDISCORD </p>
-
-<p>3. สอบถามรายละเอียดและชำระเงิน</p>
-
-<p>4. ชำระเงินเสร็จส่งสลิป/รับคีย์</p>
-
-</div>
-
-<h2 id="contact">ติดต่อ <span class="red">เรา</span></h2>
-
-<div class="card">
-
-<p>ร้าน TM SHOP</p>
-
-<p>ช่องทางติดต่อ: DISCORD: TM SHOP</p>
-
-</div>
-
-</div>
-
-<footer>
-
-© DISCORD TM SHOP 
-
-</footer>
+function registerUser() {
+  alert("กรุณาเชื่อมต่อระบบสมัครสมาชิกก่อนใช้งาน");
+}
+</script>
 
 </body>
-
 </html>
